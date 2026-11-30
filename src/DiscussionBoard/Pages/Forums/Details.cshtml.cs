@@ -42,6 +42,8 @@ namespace DiscussionBoard.Pages.Forums
                 {
                     forum.DiscussionThreads.Add(thread);
                 }
+
+                _logger.LogInformation("Forum page loaded successfully.");
             }
 
             return Page();

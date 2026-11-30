@@ -42,7 +42,6 @@ namespace DiscussionBoard.Services
             {
                 _context.Update(thread);
                 await _context.SaveChangesAsync();
-
             }
 
             else

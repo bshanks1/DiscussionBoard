@@ -20,16 +20,11 @@ namespace DiscussionBoard
             // Get the location of the Logs folder for SeriLog
             string logPath = Path.Combine(builder.Environment.ContentRootPath, "Logs",  "discussionboard-.json");
 
-            builder.Configuration.AddJsonFile(logPath);
+            Log.Logger = new LoggerConfiguration()
+                .ReadFrom.Configuration(builder.Configuration)
+                .CreateLogger();
 
-            builder.Services.AddSerilog((services, configuration) => configuration
-                .WriteTo.Console()
-                .WriteTo.Async(f => f.File(
-                    new RenderedCompactJsonFormatter(),
-                    logPath,
-                    rollingInterval: RollingInterval.Day,
-                    shared: true))
-            );
+            builder.Host.UseSerilog();
 
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
                                    throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");

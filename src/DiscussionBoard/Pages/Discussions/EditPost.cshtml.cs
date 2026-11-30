@@ -21,6 +21,7 @@ public class EditPost : PageModel
     public IDiscussionThreadService ThreadService { get; set; }
     public IPostService PostService { get; set; }
     public IApplicationAuthorizationService ApplicationAuthorizationService { get; set; }
+    public string SuccessMessage { get; set; } = " ";
 
     public EditPost(IDiscussionThreadService threadService,  IPostService postService, IApplicationAuthorizationService authorizationService)
     {
@@ -71,6 +72,8 @@ public class EditPost : PageModel
                 Post.Content = Input.Content;
 
                 PostService.UpdateAsync(Post);
+                SuccessMessage = $"Thread has been updated!";
+                return Page();
             }
         }
 

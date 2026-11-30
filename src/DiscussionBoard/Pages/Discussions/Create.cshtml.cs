@@ -58,6 +58,7 @@ namespace DiscussionBoard.Pages.Discussions
                 };
 
                 ThreadService.AddAsync(Thread);
+                _logger.LogInformation("Thread {ThreadId} created in Forum {ForumId}", Thread.Id, forumid);
             }
         }
 

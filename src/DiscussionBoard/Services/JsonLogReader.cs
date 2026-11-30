@@ -26,6 +26,11 @@ namespace DiscussionBoard.Services
             string[] logFiles;
             List<LogEntry> logs = new List<LogEntry>();
 
+            if (_logDirectory == null)
+            {
+                return logs;
+            }
+
             try
             {
                 logFiles = Directory.GetFiles(_logDirectory, "*.json");

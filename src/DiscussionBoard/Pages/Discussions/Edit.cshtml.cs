@@ -18,12 +18,15 @@ namespace DiscussionBoard.Pages.Discussions
         public DiscussionThread Thread { get; set; }
         private readonly IDiscussionThreadService ThreadService;
         private readonly IApplicationAuthorizationService ApplicationAuthorizationService;
+        private readonly ILogger<Edit> _logger;
+        public string SuccessMessage { get; set; } = " ";
 
-        public Edit(IDiscussionThreadService _threadService, IApplicationAuthorizationService applicationAuthorizationService)
+        public Edit(IDiscussionThreadService _threadService, IApplicationAuthorizationService applicationAuthorizationService,  ILogger<Edit> logger)
         {
             ThreadService = _threadService;
             Input = new  DiscussionEditViewModel();
             ApplicationAuthorizationService = applicationAuthorizationService;
+            _logger = logger;
         }
 
         public async Task<IActionResult> OnGet()
@@ -45,6 +48,7 @@ namespace DiscussionBoard.Pages.Discussions
                 return Page();
             }
 
+            _logger.LogWarning("Attempt to edit thread {ThreadId} failed, User not authorized", threadid);
             return Forbid();
         }
 
@@ -67,9 +71,12 @@ namespace DiscussionBoard.Pages.Discussions
                     Thread.Content = Input.Content;
 
                     ThreadService.UpdateAsync(Thread);
+                    SuccessMessage = $"Thread has been updated!";
+                    return Page();
                 }
             }
 
+            _logger.LogWarning("Attempt to edit thread {ThreadId} failed, User not authorized", threadid);
             return Forbid();
         }
     }

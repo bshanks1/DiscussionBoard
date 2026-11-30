@@ -14,7 +14,10 @@
         {
             DiscussionThreadUserManager threadUserManager = new DiscussionThreadUserManager(thread, Model.userManager, Model.ApplicationAuthorizationService);
             <partial name="/Pages/Forums/_ThreadCard.cshtml" model="threadUserManager" />
+            <a href="/Thread/Create/@thread.ForumId">Create a Thread</a>
             usedids.Add(thread.Id);
         }
     }
 }
+
+
