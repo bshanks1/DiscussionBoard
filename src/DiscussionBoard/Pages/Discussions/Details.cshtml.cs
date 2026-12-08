@@ -33,7 +33,7 @@ namespace DiscussionBoard.Pages.Discussions
         {
             if (!User.Identity.IsAuthenticated)
             {
-                return Challenge();
+                //return Challenge();
             }
 
             Thread = _threadService.GetAsync(threadId).Result;

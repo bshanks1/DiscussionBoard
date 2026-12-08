@@ -1,0 +1,26 @@
+﻿@page "/Forum/Create"
+@model DiscussionBoard.Pages.Forums.Create
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>@{ ViewData["Title"] = "Create Forum"; }</title>
+</head>
+<body>
+<div id="form">
+    <form method="post">
+        <div class="mb-3">
+            <label>Create Forum Title</label>
+            <input type="text" id="Name" name="Name" value="Enter Title Here.">
+        </div>
+        <div class="mb-3">
+            <label>Create Forum Description</label>
+            <textarea type="text" id="Description" name="Description" rows="5" cols="33">Enter Text Here.</textarea>
+        </div>
+        <button class="btn btn-primary">Submit</button>
+    </form>
+</div>
+</body>
+</html>

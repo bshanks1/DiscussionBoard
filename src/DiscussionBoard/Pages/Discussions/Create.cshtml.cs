@@ -10,7 +10,7 @@ namespace DiscussionBoard.Pages.Discussions
     public class Create : PageModel
     {
         [BindProperty]
-        public InputModel Input { get; set; }
+        public ThreadInput Input { get; set; }
         [BindProperty (SupportsGet = true)]
         public int forumid { get; set; }
         public DiscussionThread Thread { get; set; }
@@ -23,7 +23,7 @@ namespace DiscussionBoard.Pages.Discussions
             _logger = logger;
             ThreadService = _threadService;
             _userManager = userManager;
-            Input = new InputModel();
+            Input = new ThreadInput();
         }
 
         public async Task<IActionResult> OnGet()
@@ -62,7 +62,7 @@ namespace DiscussionBoard.Pages.Discussions
             }
         }
 
-        public class InputModel
+        public class ThreadInput
         {
             public string Title { get; set; }
             public string Content { get; set; }

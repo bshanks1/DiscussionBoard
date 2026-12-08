@@ -1,4 +1,4 @@
-﻿@page "/Discussion/{threadId}"
+﻿@page "/Discussions/{threadId}"
 @using DiscussionBoard.Services
 @model DiscussionBoard.Pages.Discussions.Details
 
@@ -19,3 +19,5 @@ else
 {
     <partial name="/Pages/Discussions/_PostTree.cshtml" model="post" />
 }
+
+<a href="/Thread/CreatePost/@Model.threadId">Create Post</a>

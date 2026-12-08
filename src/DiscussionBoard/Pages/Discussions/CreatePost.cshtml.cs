@@ -10,7 +10,7 @@ namespace DiscussionBoard.Pages.Discussions
     public class CreatePost : PageModel
     {
         [BindProperty]
-        public InputModel Input { get; set; }
+        public PostInput Input { get; set; }
         [BindProperty (SupportsGet = true)]
         public int threadId { get; set; }
         public Post post { get; set; }
@@ -23,7 +23,7 @@ namespace DiscussionBoard.Pages.Discussions
             _logger = logger;
             postService = _postService;
             _userManager = userManager;
-            Input = new InputModel();
+            Input = new PostInput();
         }
 
         public async Task<IActionResult> OnGet()
@@ -36,33 +36,30 @@ namespace DiscussionBoard.Pages.Discussions
             return Page();
         }
 
-        public void OnPost()
+        public IActionResult OnPost()
         {
             if (Input.Title.Length > 500 || Input.Content.Length > 500 || Input.Title.Length <= 0 ||
                 Input.Content.Length <= 0)
             {
                 _logger.LogError("Title and Content must be between 1 and 500 characters");
-                RedirectToPage("/Error");
+                return RedirectToPage("/Error");
             }
 
-            else
+            post = new Post()
             {
-                post = new Post()
-                {
-                    Title = Input.Title,
-                    Content = Input.Content,
-                    ApplicationUserId = _userManager.GetUserId(User),
-                    ApplicationUser = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
-                    CreatedAt = DateTimeOffset.UtcNow,
-                    DiscussionThreadId = threadId
-                };
+                Title = Input.Title,
+                Content = Input.Content,
+                ApplicationUserId = _userManager.GetUserId(User), ApplicationUser = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
+                CreatedAt = DateTimeOffset.UtcNow,
+                DiscussionThreadId = threadId
+            };
 
-                postService.AddAsync(post);
-                _logger.LogInformation("Post {PostId} created in Thread {ThreadId}", post.Id, threadId);
-            }
+            postService.AddAsync(post);
+            _logger.LogInformation("Post {PostId} created in Thread {ThreadId}", post.Id, threadId);
+            return RedirectToPage("/Forums/Index");
         }
 
-        public class InputModel
+        public class PostInput
         {
             public string Title { get; set; }
             public string Content { get; set; }

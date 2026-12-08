@@ -21,5 +21,12 @@ namespace DiscussionBoard.Services
             return await _context.Forums
                 .SingleOrDefaultAsync(t => t.Id == id);
         }
+
+        public async Task<Forum> AddAsync(Forum forum)
+        {
+            _context.Forums.Add(forum);
+            await _context.SaveChangesAsync();
+            return forum;
+        }
     }
 }
