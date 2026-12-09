@@ -72,6 +72,7 @@ namespace DiscussionBoard.Pages.Discussions
 
                     ThreadService.UpdateAsync(Thread);
                     SuccessMessage = $"Thread has been updated!";
+                    _logger.LogInformation("Thread {threadId} has been updated!", Thread.Id);
                     return Page();
                 }
             }

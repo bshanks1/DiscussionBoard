@@ -9,7 +9,8 @@ namespace DiscussionBoard.Pages.Forums
 {
     public class Details : PageModel
     {
-        [BindProperty(SupportsGet = true)] public int forumid { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public int forumid { get; set; }
 
         public Forum forum { get; set; }
 
@@ -18,6 +19,9 @@ namespace DiscussionBoard.Pages.Forums
         private readonly ILogger<Details> _logger;
         public UserManager<ApplicationUser> userManager;
         public IApplicationAuthorizationService ApplicationAuthorizationService { get; }
+        [BindProperty]
+        public int threadToVoteId { get; set; }
+        public DiscussionThread threadToVote { get; set; }
 
         public Details(IForumService forums, IDiscussionThreadService threads, ILogger<Details> logger, UserManager<ApplicationUser> userManager,  IApplicationAuthorizationService applicationAuthorizationService)
         {
@@ -47,6 +51,67 @@ namespace DiscussionBoard.Pages.Forums
             }
 
             return Page();
+        }
+
+        public IActionResult OnPostVote()
+        {
+            if (!User.Identity.IsAuthenticated)
+            {
+                return Challenge();
+            }
+
+            if (userManager.GetUserAsync(User).GetAwaiter().GetResult().likedThreads.Contains(threadToVoteId))
+            {
+                _logger.LogInformation("Duplicate vote for thread attempted");
+                return RedirectToPage("/Forums/Index");
+            }
+
+            if(userManager.GetUserAsync(User).GetAwaiter().GetResult().dislikedThreads.Contains(threadToVoteId))
+            {
+                userManager.GetUserAsync(User).GetAwaiter().GetResult().likedThreads.Add(threadToVoteId);
+                userManager.GetUserAsync(User).GetAwaiter().GetResult().dislikedThreads.Remove(threadToVoteId);
+            }
+            else
+            {
+                userManager.GetUserAsync(User).GetAwaiter().GetResult().likedThreads.Add(threadToVoteId);
+            }
+
+            threadToVote = _threads.GetAsync(threadToVoteId).GetAwaiter().GetResult();
+            threadToVote.voteCount++;
+            _threads.UpdateAsync(threadToVote);
+            userManager.GetUserAsync(User).GetAwaiter().GetResult().likedThreads.Add(threadToVoteId);
+            userManager.UpdateAsync(userManager.GetUserAsync(User).GetAwaiter().GetResult());
+            return RedirectToPage("/Forums/Index");
+        }
+
+        public IActionResult OnPostDownVote()
+        {
+            if (!User.Identity.IsAuthenticated)
+            {
+                return Challenge();
+            }
+
+            if (userManager.GetUserAsync(User).GetAwaiter().GetResult().dislikedThreads.Contains(threadToVoteId))
+            {
+                _logger.LogInformation("Duplicate vote for thread attempted");
+                return RedirectToPage("/Forums/Index");
+            }
+
+            if(userManager.GetUserAsync(User).GetAwaiter().GetResult().likedThreads.Contains(threadToVoteId))
+            {
+                userManager.GetUserAsync(User).GetAwaiter().GetResult().dislikedThreads.Add(threadToVoteId);
+                userManager.GetUserAsync(User).GetAwaiter().GetResult().likedThreads.Remove(threadToVoteId);
+            }
+            else
+            {
+                userManager.GetUserAsync(User).GetAwaiter().GetResult().dislikedThreads.Add(threadToVoteId);
+            }
+            threadToVote = _threads.GetAsync(threadToVoteId).GetAwaiter().GetResult();
+            threadToVote.voteCount--;
+            _threads.UpdateAsync(threadToVote);
+            userManager.GetUserAsync(User).GetAwaiter().GetResult().dislikedThreads.Add(threadToVoteId);
+            userManager.UpdateAsync(userManager.GetUserAsync(User).GetAwaiter().GetResult());
+            return RedirectToPage("/Forums/Index");
         }
     }
 }

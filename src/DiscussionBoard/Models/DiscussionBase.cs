@@ -11,5 +11,6 @@ namespace DiscussionBoard.Models
         public DateTimeOffset CreatedAt { get; set; }
         public string ApplicationUserId { get; set; }
         public ApplicationUser ApplicationUser { get; set; }
+        public int voteCount { get; set; } = 0;
     }
 }

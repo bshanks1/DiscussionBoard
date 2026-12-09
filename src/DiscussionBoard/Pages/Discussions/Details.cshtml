@@ -18,6 +18,15 @@ else
 @foreach (var post in Model.nodes)
 {
     <partial name="/Pages/Discussions/_PostTree.cshtml" model="post" />
+    <form method="post" asp-page-handler="Vote">
+        <input type="hidden" id="postToVote" name="postToVoteId" value=@post.Post.Id>
+        <button class="btn btn-primary"><img src="/images/hand-thumbs-up.svg" alt="Hand doing thumbs-up"></button>
+    </form>
+    <p>Votes: @post.Post.voteCount</p>
+    <form method="post" asp-page-handler="DownVote">
+        <input type="hidden" id="postToVote" name="postToVoteId" value=@post.Post.Id>
+        <button class="btn btn-primary"><img src="/images/hand-thumbs-down.svg" alt="Hand doing thumbs-down"></button>
+    </form>
 }
 
 <a href="/Thread/CreatePost/@Model.threadId">Create Post</a>

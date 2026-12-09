@@ -21,13 +21,15 @@ public class EditPost : PageModel
     public IDiscussionThreadService ThreadService { get; set; }
     public IPostService PostService { get; set; }
     public IApplicationAuthorizationService ApplicationAuthorizationService { get; set; }
+    public ILogger<EditPost> _logger { get; set; }
     public string SuccessMessage { get; set; } = " ";
 
-    public EditPost(IDiscussionThreadService threadService,  IPostService postService, IApplicationAuthorizationService authorizationService)
+    public EditPost(IDiscussionThreadService threadService,  IPostService postService, IApplicationAuthorizationService authorizationService, ILogger<EditPost> logger)
     {
         ThreadService = threadService;
         PostService = postService;
         ApplicationAuthorizationService = authorizationService;
+        _logger = logger;
     }
 
     public async Task<IActionResult> OnGet()
@@ -72,7 +74,8 @@ public class EditPost : PageModel
                 Post.Content = Input.Content;
 
                 PostService.UpdateAsync(Post);
-                SuccessMessage = $"Thread has been updated!";
+                SuccessMessage = $"Post has been updated!";
+                _logger.LogInformation("Post {postId} has been updated", Post.Id);
                 return Page();
             }
         }

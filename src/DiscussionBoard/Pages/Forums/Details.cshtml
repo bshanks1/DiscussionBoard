@@ -13,11 +13,20 @@
         if (!usedids.Contains(thread.Id))
         {
             DiscussionThreadUserManager threadUserManager = new DiscussionThreadUserManager(thread, Model.userManager, Model.ApplicationAuthorizationService);
-            <partial name="/Pages/Forums/_ThreadCard.cshtml" model="threadUserManager" />
-            <a href="/Thread/Create/@thread.ForumId">Create a Thread</a>
+            <partial name="/Pages/Forums/_ThreadCard.cshtml" model="threadUserManager"/>
             usedids.Add(thread.Id);
+            <form method="post" asp-page-handler="Vote">
+                <input type="hidden" id="threadToVote" name="threadToVoteId" value=@thread.Id>
+                <button class="btn btn-primary"><img src="/images/hand-thumbs-up.svg"></button>
+            </form>
+            <p>Votes: @thread.voteCount</p>
+            <form method="post" asp-page-handler="DownVote">
+                <input type="hidden" id="threadToVote" name="threadToVoteId" value=@thread.Id>
+                <button class="btn btn-primary"><img src="/images/hand-thumbs-down.svg"></img></button>
+            </form>
         }
     }
+
+    <a href="/Thread/Create/@Model.forumid">Create a Thread</a>
+
 }
-
-

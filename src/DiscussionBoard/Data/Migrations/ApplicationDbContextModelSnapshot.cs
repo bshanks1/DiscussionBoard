@@ -15,7 +15,7 @@ namespace DiscussionBoard.Data.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
 
             modelBuilder.Entity("DiscussionBoard.Models.ApplicationUser", b =>
                 {
@@ -77,6 +77,22 @@ namespace DiscussionBoard.Data.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("TEXT");
 
+                    b.PrimitiveCollection<string>("dislikedPosts")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.PrimitiveCollection<string>("dislikedThreads")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.PrimitiveCollection<string>("likedPosts")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.PrimitiveCollection<string>("likedThreads")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
@@ -101,7 +117,7 @@ namespace DiscussionBoard.Data.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(500)
+                        .HasMaxLength(1000)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTimeOffset>("CreatedAt")
@@ -115,8 +131,11 @@ namespace DiscussionBoard.Data.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(50)
+                        .HasMaxLength(160)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("voteCount")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -160,7 +179,7 @@ namespace DiscussionBoard.Data.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(500)
+                        .HasMaxLength(1000)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTimeOffset>("CreatedAt")
@@ -177,8 +196,11 @@ namespace DiscussionBoard.Data.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(50)
+                        .HasMaxLength(160)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("voteCount")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 

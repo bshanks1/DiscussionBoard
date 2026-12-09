@@ -9,5 +9,10 @@ namespace DiscussionBoard.Models
 
         public string DisplayName { get; set; } = " ";
         public string AvatarId { get; set; } = "default";
+
+        public List<int> likedThreads { get; set; } = new List<int>();
+        public List<int> likedPosts { get; set; } = new List<int>();
+        public List<int> dislikedThreads { get; set; } = new List<int>();
+        public List<int> dislikedPosts { get; set; } = new List<int>();
     }
 }

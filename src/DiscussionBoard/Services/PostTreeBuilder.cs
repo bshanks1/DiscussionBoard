@@ -15,30 +15,6 @@ namespace DiscussionBoard.Services
             public List<Node> Replies { get; } = new();
             public UserManager<ApplicationUser> UserManager { get; } = userManager;
             public IApplicationAuthorizationService AuthorizationService { get; } = authorizationService;
-            [BindProperty]
-            public ReplyInput Input { get; } = new();
-
-            public Post newReply = new();
-
-            public IActionResult OnPost()
-            {
-                newReply = new Post()
-                {
-                    Title = Input.Title,
-                    Content = Input.Content,
-                    ApplicationUserId = UserManager.GetUserId(User),
-                    ApplicationUser = UserManager.GetUserAsync(User).GetAwaiter().GetResult(),
-                    CreatedAt = DateTimeOffset.UtcNow,
-                };
-
-                return RedirectToPage("/Forums/Index");
-            }
-
-            public class ReplyInput
-            {
-                public string Title = "title";
-                public string Content { get; set; }
-            }
         }
         public static List<Node> Build(IEnumerable<Post> posts,  UserManager<ApplicationUser> userManager, IApplicationAuthorizationService authorizationService)
         {

@@ -37,7 +37,7 @@ namespace DiscussionBoard.Pages.Discussions
             return Page();
         }
 
-        public void OnPost()
+        public IActionResult OnPost()
         {
             if (Input.Title.Length > 500 || Input.Content.Length > 500 || Input.Title.Length <= 0 ||
                 Input.Content.Length <= 0)
@@ -61,6 +61,8 @@ namespace DiscussionBoard.Pages.Discussions
                 ThreadService.AddAsync(Thread);
                 _logger.LogInformation("Thread {ThreadId} created in Forum {ForumId}", Thread.Id, forumid);
             }
+
+            return RedirectToPage("/Forums/Index");
         }
 
         public class ThreadInput

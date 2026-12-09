@@ -51,7 +51,8 @@ namespace DiscussionBoard.Pages.Discussions
                 Content = Input.Content,
                 ApplicationUserId = _userManager.GetUserId(User), ApplicationUser = _userManager.GetUserAsync(User).GetAwaiter().GetResult(),
                 CreatedAt = DateTimeOffset.UtcNow,
-                DiscussionThreadId = threadId
+                DiscussionThreadId = threadId,
+                ParentPostId = Input.ParentPostId
             };
 
             postService.AddAsync(post);
@@ -63,6 +64,7 @@ namespace DiscussionBoard.Pages.Discussions
         {
             public string Title { get; set; }
             public string Content { get; set; }
+            public int? ParentPostId { get; set; }
         }
 
     }
