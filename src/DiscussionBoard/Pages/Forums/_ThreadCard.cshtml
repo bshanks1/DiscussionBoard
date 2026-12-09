@@ -15,7 +15,7 @@
             <h2 class="h5">@Model.userManager.FindByIdAsync(Model.thread.ApplicationUserId).Result.DisplayName</h2>
             <img src=@AvatarCatalog.ImagePath(Model.userManager.FindByIdAsync(Model.thread.ApplicationUserId).Result.AvatarId)  height=100px width=100px/>
         }
-        <h2 class="h5"><a href="/Discussion/@Model.thread.Id">@Model.thread.Title</a></h2>
+        <h2 class="h5"><a href="/Discussions/@Model.thread.Id">@Model.thread.Title</a></h2>
         <p>@Model.thread.Content</p>
     </div>
 
